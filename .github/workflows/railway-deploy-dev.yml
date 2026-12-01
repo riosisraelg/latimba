@@ -1,0 +1,28 @@
+name: Deploy a Railway (dev)
+
+# Cada push a la rama dev despliega en Railway, ambiente "dev" (mismo proyecto
+# latimbaqro.org, separado de "development", que sigue saliendo de main).
+# Requiere el secreto RAILWAY_TOKEN_DEV (token de proyecto del ambiente dev).
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch: # permite dispararlo manualmente desde la pestaña Actions
+
+concurrency:
+  group: railway-deploy-dev
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Deploy a Railway (dev)
+        run: railway up --ci --project 2b2609d6-1399-4e3d-8fa3-51a888848040 --service e5a37b4c-64b9-4edc-88ae-cb328745c2f4 --environment 4c787120-b999-45f0-900f-5f693ff241cf
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN_DEV }}

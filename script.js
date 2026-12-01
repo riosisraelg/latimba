@@ -62,6 +62,8 @@ menuLinks.forEach((link) => {
    para navegar. El propio gesto continúa scrolleando la página. */
 function gestureClose(e) {
   if (!island.classList.contains('is-open')) return;
+  // Carruseles dentro del menú ([data-menu-scroll]) se deslizan sin cerrarlo
+  if (e.target.closest && e.target.closest('[data-menu-scroll]')) return;
   closeMenu();
   // No hacemos preventDefault: tras liberar el lock, el desplazamiento sigue natural.
 }

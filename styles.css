@@ -26,7 +26,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* scrollbar-gutter: el scroll lock del menú quita la barra de scroll; reservar su
+   espacio evita que la isla (centrada) brinque al abrir/cerrar */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 body {
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -604,14 +606,12 @@ body.menu-open .backdrop { opacity: 1; visibility: visible; }
 }
 
 @media (max-width: 680px) {
+  /* Abierto crece solo hacia abajo: mismo top, ancho y centrado que cerrado,
+     para que el header (logo · wordmark · botón) no se mueva al abrir */
   .island.is-open {
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    width: auto;
-    height: calc(100dvh - 20px);
+    width: var(--island-w);
+    height: calc(100dvh - 32px);
     border-radius: 18px;
-    transform: none;
   }
 
   .island-header { padding: 0 12px 0 14px; }

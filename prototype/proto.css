@@ -1,0 +1,839 @@
+/* ══════════════════════════════════════════════════════════════
+   LATIMBA — Prototipo de marca
+   Se carga después de ../styles.css: reutiliza el navbar final y
+   viste la página con la paleta y tipografía de los flyers.
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --noche: #1c0e09;      /* fondo: la pista con luces apagadas */
+  --noche-2: #2a150d;
+  --terracota: #b4471f;  /* fondo dominante de los flyers */
+  --brasa: #e8843c;      /* naranja del logo */
+  --crema: #f6dfb0;      /* tipografía display de los flyers */
+  --hueso: #fff4e6;
+  --humo: rgba(255, 244, 230, 0.62);
+  --linea: rgba(246, 223, 176, 0.2);
+
+  --display: "League Gothic", "Oswald", Impact, sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, sans-serif;
+
+  --max: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+body {
+  font-family: var(--body);
+  background: var(--noche);
+  color: var(--hueso);
+}
+
+.page { padding-top: 0; }
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brasa); outline-offset: 3px; border-radius: 4px; }
+
+/* ════════════════════════════════════════════════
+   NAVBAR — mismo componente, glass oscuro cálido
+   ════════════════════════════════════════════════ */
+
+.island-wordmark { font-family: "Poppins", sans-serif; color: var(--crema); }
+
+.island::before {
+  background: linear-gradient(135deg, rgba(58, 28, 16, 0.62), rgba(28, 14, 9, 0.42));
+  border-color: rgba(246, 223, 176, 0.22);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 244, 230, 0.12);
+}
+.island.is-open::before {
+  background: linear-gradient(135deg, rgba(58, 28, 16, 0.86), rgba(28, 14, 9, 0.78));
+}
+
+.island-toggle { background: rgba(246, 223, 176, 0.1); color: var(--crema); }
+.island-toggle:hover { background: rgba(246, 223, 176, 0.18); }
+
+.menu-link { color: var(--crema); font-family: var(--display); font-weight: 400; font-size: 40px; letter-spacing: 0.01em; line-height: 1.05; }
+
+.video-slot { background: rgba(180, 71, 31, 0.28); border-color: rgba(246, 223, 176, 0.3); }
+.play-btn { background: var(--crema); color: var(--noche); }
+.video-slot-label { color: var(--humo); }
+
+.island-footer { border-top-color: var(--linea); color: var(--humo); }
+.footer-cta { text-decoration: none; }
+
+.backdrop { background: rgba(10, 4, 2, 0.6); }
+
+/* ════════════════════════════════════════════════
+   HERO — el flyer de la próxima noche
+   ════════════════════════════════════════════════ */
+
+.stage {
+  position: relative;
+  min-height: min(100svh, 940px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 72% 42%, #e07a2e 0%, rgba(180, 71, 31, 0.85) 38%, rgba(28, 14, 9, 0) 78%),
+    linear-gradient(180deg, #5a2412 0%, var(--noche) 100%);
+}
+
+/* grano de impresión, como el póster */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stage-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 130px var(--gutter) 56px;
+}
+
+.kicker {
+  font-family: var(--cond);
+  font-weight: 300;
+  font-size: clamp(20px, 2.6vw, 30px);
+  letter-spacing: 0.18em;
+  color: var(--crema);
+}
+
+/* El momento memorable: el día de la semana a todo el ancho */
+.hero-day {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(120px, 32vw, 460px);
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--crema);
+  margin: 6px 0 0 -0.04em;
+  text-shadow: 0 10px 60px rgba(28, 14, 9, 0.35);
+}
+
+.hero-title {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hueso);
+  margin-top: 18px;
+}
+.hero-title .con { font-weight: 300; }
+
+.hero-grid-info {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 40px;
+  align-items: end;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linea);
+}
+
+/* bloque fecha "01 / DIC" de los flyers */
+.date-block {
+  font-family: var(--display);
+  color: var(--crema);
+  text-align: center;
+  line-height: 0.85;
+}
+.date-block .d { display: block; font-size: 92px; }
+.date-block .m { display: block; font-size: 52px; padding-top: 8px; margin-top: 8px; border-top: 2px solid var(--crema); }
+
+/* tabla de horarios con línea vertical, como en el flyer de salsa */
+.schedule {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 20px;
+  row-gap: 4px;
+  font-family: var(--cond);
+  font-size: clamp(18px, 2vw, 23px);
+  letter-spacing: 0.06em;
+}
+.schedule dt { font-weight: 600; color: var(--crema); padding-right: 20px; border-right: 2px solid var(--brasa); text-align: right; }
+.schedule dd { font-weight: 300; text-transform: uppercase; color: var(--hueso); }
+
+.venue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.venue-name {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--crema);
+  text-decoration: none;
+}
+.venue-name svg { flex: 0 0 auto; color: var(--brasa); margin-top: 3px; }
+.venue-name small { display: block; font-weight: 300; font-size: 17px; letter-spacing: 0.05em; text-transform: none; color: var(--humo); }
+.venue-name:hover small { text-decoration: underline; }
+
+.pill {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid var(--brasa);
+  border-radius: 999px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+.promo { font-size: 15px; color: var(--humo); }
+
+.updated {
+  margin-top: 30px;
+  font-size: 13px;
+  color: var(--humo);
+}
+
+/* ════════════════════════════════════════════════
+   BOLETO DEL AVISO — la noche especial que viene
+   Segundo en jerarquía: el día manda, el boleto se pega abajo
+   a la derecha como un flyer recortado.
+   ════════════════════════════════════════════════ */
+
+/* con boleto, el hero pasa a rejilla: títulos a la izquierda, boleto a la derecha */
+.stage-inner.has-stub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(460px, 42%);
+  grid-template-areas:
+    "kicker kicker"
+    "day    day"
+    "titles stub"
+    "info   info"
+    "upd    upd";
+  column-gap: 40px;
+}
+.has-stub > .kicker          { grid-area: kicker; }
+.has-stub > .hero-day        { grid-area: day; }
+.has-stub > .hero-titles     { grid-area: titles; }
+.has-stub > .stub            { grid-area: stub; }
+.has-stub > .hero-grid-info  { grid-area: info; }
+.has-stub > .updated         { grid-area: upd; }
+
+.stub {
+  --corte: 118px; /* ancho del talón de la fecha: ahí van las muescas */
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--corte) minmax(0, 1fr);
+  align-self: start;
+  width: 100%;
+  margin-top: 22px;
+  border-radius: 6px;
+  color: var(--crema);
+  background:
+    radial-gradient(85% 120% at 78% 30%, #e8843c 0%, var(--terracota) 48%, #5a2412 100%);
+  box-shadow: inset 0 0 0 1px rgba(246, 223, 176, 0.28);
+  /* muescas de boleto arriba y abajo de la perforación */
+  -webkit-mask:
+    radial-gradient(circle at var(--corte) 0, #0000 10px, #000 10.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--corte) 100%, #0000 10px, #000 10.5px) bottom / 100% 51% no-repeat;
+          mask:
+    radial-gradient(circle at var(--corte) 0, #0000 10px, #000 10.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--corte) 100%, #0000 10px, #000 10.5px) bottom / 100% 51% no-repeat;
+}
+
+/* talón: "08 / DIC" con la línea divisoria del flyer */
+.stub-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  line-height: 0.85;
+  text-align: center;
+  border-right: 2px dashed rgba(28, 14, 9, 0.45);
+  background: rgba(28, 14, 9, 0.22);
+}
+.stub-date .d { font-size: 76px; }
+.stub-date .m { font-size: 38px; padding-top: 6px; margin-top: 6px; border-top: 2px solid var(--crema); }
+
+/* "Hoy" sobre la fecha de la noche y "en 7 días" bajo la del boleto:
+   así las dos fechas del hero nunca se leen como la misma cosa */
+.date-block .rel,
+.stub-date .rel {
+  display: block;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+.date-block .rel { color: var(--brasa); margin-bottom: 6px; }
+.stub-date .rel { color: var(--hueso); margin-top: 10px; font-weight: 400; }
+.stub-meta b { font-weight: 600; color: var(--crema); }
+.stub-meta b, .stub-meta span { white-space: nowrap; } /* "Depósito Cabinho" no se parte */
+
+.stub-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 24px 22px;
+}
+.stub-meta {
+  font-family: var(--cond);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--hueso);
+}
+.stub-meta::first-letter { text-transform: uppercase; }
+.stub-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(46px, 4.6vw, 62px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.stub-who {
+  font-family: var(--cond);
+  font-style: italic;
+  font-size: 21px;
+  color: var(--hueso);
+  margin-top: 6px;
+}
+.pill.stub-cta {
+  margin-top: 16px;
+  padding: 8px 20px;
+  font-size: 18px;
+  border-color: var(--crema);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pill.stub-cta:hover { background: var(--crema); color: var(--noche); }
+.pill.stub-cta:focus-visible { outline-color: var(--crema); }
+
+/* aviso sin evento ligado: solo el texto, con el mismo papel */
+.stub-texto { grid-template-columns: 1fr; -webkit-mask: none; mask: none; }
+.stub-copy {
+  padding: 18px 24px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  color: var(--crema);
+}
+
+/* noche de colaboración en el hero: la reserva como acción principal */
+.pill-solid { background: var(--crema); color: var(--noche); border-color: var(--crema); text-decoration: none; }
+.pill-solid:hover { background: var(--hueso); }
+
+/* ════════════════════════════════════════════════
+   RITMOS — única animación ambiente de la página
+   ════════════════════════════════════════════════ */
+
+.ticker {
+  overflow: hidden;
+  background: var(--terracota);
+  border-block: 1px solid rgba(28, 14, 9, 0.4);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.ticker span {
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--crema);
+  padding: 0 28px;
+}
+.ticker span::after { content: "✦"; font-size: 18px; color: var(--noche); padding-left: 56px; vertical-align: middle; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ════════════════════════════════════════════════
+   BANDAS (secciones)
+   ════════════════════════════════════════════════ */
+
+.band {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 120px) var(--gutter) 0;
+  scroll-margin-top: 110px;
+}
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 36px;
+}
+
+.band-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(64px, 9vw, 112px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+.band-title a { text-decoration: none; }
+.band-title a:hover { color: var(--brasa); }
+
+.band-lede { max-width: 46ch; font-size: 18px; color: var(--humo); }
+
+/* — así es una noche (secuencia real: recepción → clase → social) — */
+.night {
+  list-style: none;
+  counter-reset: paso;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 36px;
+}
+.night li {
+  counter-increment: paso;
+  padding: 24px 28px 8px 0;
+  border-top: 2px solid var(--brasa);
+}
+.night li + li { padding-left: 28px; border-left: 1px solid var(--linea); }
+.night time {
+  display: block;
+  font-family: var(--display);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--crema);
+}
+.night h3 {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 6px 0 8px;
+}
+.night h3::before { content: counter(paso) ". "; color: var(--brasa); }
+.night p { color: var(--humo); max-width: 32ch; }
+
+/* — la semana (temporada) — */
+.week { display: flex; flex-direction: column; }
+
+.session {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr auto;
+  gap: 20px 40px;
+  align-items: center;
+  padding: 28px 0;
+  border-top: 1px solid var(--linea);
+}
+.session:last-child { border-bottom: 1px solid var(--linea); }
+
+.session-day {
+  font-family: var(--display);
+  font-size: clamp(64px, 8vw, 96px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+.session-info h3 {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.session-info p { color: var(--humo); margin-top: 4px; }
+.session-info .rhythms { color: var(--brasa); font-weight: 500; }
+.session .pill { font-size: 18px; padding: 8px 18px; }
+
+.pending {
+  font-family: var(--cond);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--humo);
+  border: 1.5px dashed var(--linea);
+  border-radius: 999px;
+  padding: 8px 18px;
+  text-decoration: none;
+  justify-self: start;
+  align-self: end;
+}
+a.pending:hover { color: var(--crema); border-color: var(--crema); }
+
+/* — eventos: cada evento es un flyer — */
+.flyers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.flyer {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(80% 60% at 70% 40%, #e07a2e 0%, var(--terracota) 50%, #5a2412 100%);
+  color: var(--crema);
+}
+.flyer.colaboracion { background: radial-gradient(90% 70% at 30% 30%, #7a3418 0%, #3a1a0e 60%, var(--noche) 100%); border: 1px solid var(--linea); }
+.flyer.past { opacity: 0.45; }
+
+.flyer-type {
+  font-family: var(--cond);
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.flyer-title {
+  font-family: var(--display);
+  font-size: clamp(54px, 6vw, 72px);
+  line-height: 0.86;
+  text-transform: uppercase;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.flyer-who {
+  font-family: var(--cond);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  margin-top: 10px;
+  color: var(--hueso);
+}
+.flyer-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.flyer-date { font-family: var(--display); line-height: 0.85; text-align: center; }
+.flyer-date .d { display: block; font-size: 64px; }
+.flyer-date .m { display: block; font-size: 32px; border-top: 2px solid currentColor; padding-top: 4px; margin-top: 4px; }
+.flyer-meta {
+  font-family: var(--cond);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--hueso);
+}
+.flyer-meta::first-letter { text-transform: uppercase; }
+.flyer-meta a { color: var(--crema); font-weight: 600; }
+
+/* — flyer condensado: mismo componente, escala de bolsillo para el menú — */
+.flyer--mini { min-width: 0; padding: 12px; aspect-ratio: auto; min-height: 200px; gap: 14px; }
+.flyer--mini .flyer-type { font-size: 12px; letter-spacing: 0.1em; }
+.flyer--mini .flyer-title { font-size: 28px; }
+.flyer--mini .flyer-who { font-size: 14px; margin-top: 4px; }
+.flyer--mini .flyer-foot { gap: 8px; }
+.flyer--mini .flyer-date .d { font-size: 34px; }
+.flyer--mini .flyer-date .m { font-size: 18px; }
+.flyer--mini .flyer-meta { font-size: 12px; letter-spacing: 0.02em; }
+
+/* — próximos eventos dentro del menú (solo móvil) — */
+.menu-events { display: none; }
+.menu-events-title {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--humo);
+  margin-bottom: 10px;
+}
+.menu-events-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.menu-events-head .menu-events-title { margin-bottom: 0; }
+
+/* Siempre 2 flyers completos a la vista, dentro del panel (sin cortes en la orilla).
+   Con más eventos se desliza o se pagina de 2 en 2 con las flechas */
+.menu-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 10px) / 2);
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.menu-rail::-webkit-scrollbar { display: none; }
+.menu-rail .flyer--mini { scroll-snap-align: start; }
+.menu-rail .empty { grid-column: 1 / -1; width: 100%; font-size: 15px; }
+
+.rail-nav { display: flex; align-items: center; gap: 6px; }
+.rail-count {
+  font-family: var(--cond);
+  font-size: 15px;
+  color: var(--humo);
+  margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.rail-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: rgba(246, 223, 176, 0.08);
+  color: var(--crema);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rail-btn:disabled { opacity: 0.3; cursor: default; }
+
+.empty { color: var(--humo); font-size: 18px; }
+
+/* — tira de invitados (tipo "invitados"): la noche regular, enriquecida — */
+.guests { margin-top: 18px; max-width: 640px; }
+.guests-count {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--brasa);
+  margin-bottom: 8px;
+}
+.guest-list { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.guest {
+  font-family: var(--cond);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: rgba(28, 14, 9, 0.35);
+  color: var(--hueso);
+  text-decoration: none;
+}
+a.guest:hover { border-color: var(--crema); color: var(--crema); }
+.guest.is-extra { display: none; }
+.guests.is-open .guest.is-extra { display: inline-block; }
+.guest-more { cursor: pointer; color: var(--crema); border-style: dashed; }
+
+/* — noche especial: su nombre pesa casi como el día — */
+.hero-title--especial {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  color: var(--crema);
+}
+
+/* — nota de cambio (tipo "cambio") — */
+.hero-change {
+  margin: 12px 0 4px;
+  font-size: 16px;
+  color: var(--hueso);
+  max-width: 56ch;
+}
+.hero-change b { color: var(--brasa); font-weight: 600; }
+
+/* — etiquetas de la semana: lo que le pasa a cada día regular — */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  font-family: var(--cond);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--brasa);
+  color: var(--crema);
+}
+.tag-especial { background: var(--terracota); border-color: var(--terracota); }
+.tag-cambio { border-style: dashed; color: var(--hueso); }
+.session.is-cancelled .session-day { opacity: 0.4; text-decoration: line-through; text-decoration-thickness: 3px; }
+
+/* — galería: marcos listos para fotos reales — */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 140px;
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+.shot {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 60% 40%, rgba(224, 122, 46, 0.75), rgba(90, 36, 18, 0.9));
+  border: 1px dashed var(--linea);
+}
+.shot figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: var(--cond);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--hueso);
+}
+.s1 { grid-column: span 3; grid-row: span 2; }
+.s2 { grid-column: span 3; }
+.s3 { grid-column: span 2; grid-row: span 2; }
+.s4 { grid-column: span 1; }
+.s5 { grid-column: span 3; grid-row: span 2; }
+.s6 { grid-column: span 3; }
+
+/* — nosotros — */
+.about .about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.about-big {
+  font-family: var(--display);
+  font-size: clamp(56px, 7vw, 92px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+.about .about-copy { gap: 18px; font-size: 19px; line-height: 1.6; color: var(--hueso); max-width: 54ch; }
+
+/* — contacto — */
+.join {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 8px;
+  background: radial-gradient(70% 90% at 85% 50%, #e07a2e 0%, var(--terracota) 45%, #5a2412 100%);
+}
+.join h3 {
+  font-family: var(--display);
+  font-size: clamp(52px, 6.5vw, 84px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+.join p { margin-top: 14px; font-size: 18px; max-width: 44ch; }
+.join-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border-radius: 999px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn.solid { background: var(--crema); color: var(--noche); }
+.btn.solid:hover { background: var(--hueso); }
+.btn.line { border: 2px solid var(--crema); color: var(--crema); }
+.btn.line:hover { background: rgba(246, 223, 176, 0.12); }
+
+/* — footer — */
+.site-footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 120px) var(--gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  font-size: 15px;
+  color: var(--humo);
+}
+.footer-cols h4 {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.05em;
+  color: var(--crema);
+  margin-bottom: 10px;
+}
+.footer-cols p, .footer-cols a { display: block; line-height: 1.7; text-decoration: none; }
+.footer-cols a:hover { color: var(--crema); }
+
+.credit-bar { border-top-color: var(--linea); color: var(--humo); }
+.credit-link { color: var(--humo); }
+.credit-link b { color: var(--crema); }
+.credit-link:hover, .credit-link:hover b { color: var(--brasa); }
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .hero-grid-info { grid-template-columns: auto 1fr; }
+  .hero-grid-info .venue { grid-column: 1 / -1; }
+  /* el boleto baja al cierre del hero: primero la noche, luego lo que viene */
+  .stage-inner.has-stub {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "kicker" "day" "titles" "info" "stub" "upd";
+  }
+  .stub { width: 100%; max-width: 620px; margin-top: 40px; }
+  .session { grid-template-columns: 1fr auto; }
+  .session-info { grid-column: 1 / -1; grid-row: 2; }
+  .about .about-grid, .join { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 120px; }
+  .s1, .s2, .s3, .s4, .s5, .s6 { grid-column: span 1; grid-row: span 1; }
+  .s1, .s5 { grid-column: span 2; grid-row: span 2; }
+}
+
+@media (max-width: 680px) {
+  .menu-link { font-size: 34px; }
+  /* menú a pantalla completa: links → próximos eventos → el video llena lo que sobra */
+  .island-body { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; padding-top: 24px; padding-bottom: 20px; }
+  .menu-events { display: block; min-width: 0; order: 2; }
+  .video-slot { order: 3; flex: 1 1 0; height: auto; min-height: 0; gap: 10px; }
+  .video-slot .play-btn { width: 48px; height: 48px; }
+  .night { grid-template-columns: 1fr; }
+  .night li + li { padding-left: 0; border-left: 0; }
+  .hero-grid-info { gap: 24px; }
+  .date-block .d { font-size: 72px; }
+  .date-block .m { font-size: 40px; }
+  .stub { --corte: 92px; margin-top: 32px; }
+  .stub-date .d { font-size: 60px; }
+  .stub-date .m { font-size: 30px; }
+  .stub-body { padding: 16px 18px 18px; }
+  .stub-meta { font-size: 16px; }
+  .stub-who { font-size: 19px; }
+  .footer-cols { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .s1, .s5 { grid-column: span 2; grid-row: span 1; }
+}
+
+/* pantallas bajitas: sin lugar para el video, el menú se queda con links y eventos */
+@media (max-width: 680px) and (max-height: 640px) {
+  .video-slot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .pill.stub-cta { transition: none; }
+}

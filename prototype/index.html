@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaTimba — Ritmos latinos en Querétaro</title>
+  <meta name="description" content="Comunidad de baile en Querétaro. Clases + social, todos los niveles, cero juicio." />
+  <link rel="icon" type="image/jpeg" href="../assets/latimba-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600&family=Barlow:wght@400;500;600&family=League+Gothic&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet" />
+  <!-- Navbar (diseño final) del wireframe + capa de marca del prototipo -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="proto.css" />
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR · DYNAMIC ISLAND (idéntico al wireframe) ══════════════ -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <nav class="island" id="island" aria-label="Navegación principal">
+    <div class="island-header">
+      <div class="island-side left">
+        <a href="#top" class="island-logo" id="logoLink" aria-label="LaTimba · inicio">
+          <img src="../assets/latimba-logo.jpg" alt="Logo de LaTimba" />
+        </a>
+      </div>
+
+      <a href="#top" class="island-wordmark" id="wordmarkLink">LaTimba</a>
+
+      <div class="island-side right">
+        <button class="island-toggle" id="menuToggle" aria-expanded="false" aria-controls="islandMenu" aria-label="Abrir menú">
+          <svg class="icon-burger" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <line x1="3.5" y1="9"  x2="20.5" y2="9"  stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="3.5" y1="15" x2="20.5" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <line x1="5.5" y1="5.5"  x2="18.5" y2="18.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18.5" y1="5.5" x2="5.5"  y2="18.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="island-menu" id="islandMenu">
+      <div class="island-body">
+        <ul class="menu-links">
+          <li><a href="#clases"   class="menu-link">Clases</a></li>
+          <li><a href="#eventos"  class="menu-link">Eventos</a></li>
+          <li><a href="#galeria"  class="menu-link">Galería</a></li>
+          <li><a href="#nosotros" class="menu-link">Nosotros</a></li>
+          <li><a href="#contacto" class="menu-link">Contacto</a></li>
+        </ul>
+
+        <figure class="video-slot" aria-label="Espacio reservado para el video de LaTimba">
+          <span class="play-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8.5 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </span>
+          <figcaption class="video-slot-label">Video · Así es LaTimba</figcaption>
+        </figure>
+
+        <!-- Solo en móvil: el menú abre a pantalla completa y aprovecha el espacio
+             para los próximos eventos (mismo flyer de #eventos, condensado) -->
+        <section class="menu-events" aria-label="Próximos eventos">
+          <div class="menu-events-head">
+            <h2 class="menu-events-title">Próximos eventos</h2>
+            <div class="rail-nav" data-slot="menu-eventos-nav"></div>
+          </div>
+          <div class="menu-rail" data-slot="menu-eventos" data-menu-scroll></div>
+        </section>
+      </div>
+
+      <div class="island-footer">
+        <span>Ritmos latinos en Querétaro</span>
+        <span>1 hora de clase · luego, a bailar</span>
+        <a class="footer-cta" href="https://www.instagram.com/latimba.qro/" target="_blank" rel="noopener">Síguenos <i class="dot"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════ PÁGINA · cada bloque con data-slot se pinta desde agenda.js ══════════════ -->
+  <main class="page" id="top">
+
+    <!-- HERO: el flyer de la próxima noche -->
+    <section class="stage" aria-labelledby="hero-day">
+      <div class="stage-inner" data-slot="hero"></div>
+    </section>
+
+    <!-- RITMOS -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Salsa</span><span>Bachata</span><span>Cumbia</span><span>Merengue</span><span>Social</span>
+        <span>Salsa</span><span>Bachata</span><span>Cumbia</span><span>Merengue</span><span>Social</span>
+      </div>
+    </div>
+
+    <!-- CÓMO ES UNA NOCHE -->
+    <section class="band" aria-labelledby="noche-title">
+      <h2 class="band-title" id="noche-title">Así es una noche</h2>
+      <ol class="night" data-slot="noche"></ol>
+    </section>
+
+    <!-- CLASES: la temporada vigente -->
+    <section class="band" id="clases" aria-labelledby="clases-title">
+      <header class="band-head">
+        <h2 class="band-title" id="clases-title"><a href="#clases">Clases</a></h2>
+        <p class="band-lede" data-slot="temporada-lede"></p>
+      </header>
+      <div class="week" data-slot="semana"></div>
+    </section>
+
+    <!-- EVENTOS: flyers -->
+    <section class="band" id="eventos" aria-labelledby="eventos-title">
+      <header class="band-head">
+        <h2 class="band-title" id="eventos-title"><a href="#eventos">Eventos</a></h2>
+        <p class="band-lede">Noches únicas que no se repiten: colaboraciones y fiestas especiales.</p>
+      </header>
+      <div class="flyers" data-slot="eventos"></div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="band" id="galeria" aria-labelledby="galeria-title">
+      <header class="band-head">
+        <h2 class="band-title" id="galeria-title"><a href="#galeria">Galería</a></h2>
+        <p class="band-lede">Lo que pasa en la pista. Fotos pendientes de la Tribu.</p>
+      </header>
+      <div class="gallery">
+        <figure class="shot s1"><figcaption>Social · Cabinho</figcaption></figure>
+        <figure class="shot s2"><figcaption>Clase de salsa</figcaption></figure>
+        <figure class="shot s3"><figcaption>Bachata</figcaption></figure>
+        <figure class="shot s4"><figcaption>Invitada especial</figcaption></figure>
+        <figure class="shot s5"><figcaption>La Tribu</figcaption></figure>
+        <figure class="shot s6"><figcaption>Jueves en Simón</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="band about" id="nosotros" aria-labelledby="nosotros-title">
+      <header class="band-head">
+        <h2 class="band-title" id="nosotros-title"><a href="#nosotros">Nosotros</a></h2>
+      </header>
+      <div class="about-grid">
+        <p class="about-big">Clases, prácticas y cero juicio.</p>
+        <div class="about-copy">
+          <p>Somos una comunidad de baile en Querétaro. Cada noche empieza con una hora de clase y sigue con social: baile libre hasta tarde.</p>
+          <p>No necesitas saber bailar ni ir con pareja. Si empiezas desde cero, aquí aprendes; si ya traes el ritmo, aquí lo sueltas.</p>
+          <p>Venimos a aprender, conocer gente y pasarla bien entre semana.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="band" id="contacto" aria-labelledby="contacto-title">
+      <header class="band-head">
+        <h2 class="band-title" id="contacto-title"><a href="#contacto">Contacto</a></h2>
+      </header>
+      <div class="join" data-slot="contacto"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-cols" data-slot="footer"></div>
+
+      <div class="credit-bar">
+        <span class="credit-copy">© 2026 Hecho con
+          <svg class="heart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          para LaTimba</span>
+        <a href="https://lyratech.com.mx/" target="_blank" rel="noopener" class="credit-link">
+          Diseñada y desarrollada por <b>Lyratech</b><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="agenda.js"></script>
+  <script src="proto.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
