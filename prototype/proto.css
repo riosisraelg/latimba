@@ -807,10 +807,27 @@ a.guest:hover { border-color: var(--crema); color: var(--crema); }
 
 @media (max-width: 680px) {
   .menu-link { font-size: 34px; }
-  /* menú a pantalla completa: links → próximos eventos → el video llena lo que sobra */
-  .island-body { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; padding-top: 24px; padding-bottom: 20px; }
+  /* menú a pantalla completa: links → próximos eventos → video.
+     Header y pie quedan fijos; el cuerpo hace scroll si no cabe todo */
+  .island-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 24px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* desvanecido en los bordes: avisa que hay más contenido al deslizar */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+  }
+  .island-body::-webkit-scrollbar { display: none; }
+  .island-body > * { flex-shrink: 0; }
   .menu-events { display: block; min-width: 0; order: 2; }
-  .video-slot { order: 3; flex: 1 1 0; height: auto; min-height: 0; gap: 10px; }
+  .video-slot { order: 3; flex: 0 0 auto; height: auto; aspect-ratio: 16 / 9; gap: 10px; }
   .video-slot .play-btn { width: 48px; height: 48px; }
   .night { grid-template-columns: 1fr; }
   .night li + li { padding-left: 0; border-left: 0; }
@@ -826,11 +843,6 @@ a.guest:hover { border-color: var(--crema); color: var(--crema); }
   .footer-cols { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .s1, .s5 { grid-column: span 2; grid-row: span 1; }
-}
-
-/* pantallas bajitas: sin lugar para el video, el menú se queda con links y eventos */
-@media (max-width: 680px) and (max-height: 640px) {
-  .video-slot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
