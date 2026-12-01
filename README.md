@@ -65,16 +65,19 @@ open index.html
 
 ## Despliegue
 
-El sitio está publicado en **https://latimbaqroorg-development.up.railway.app**.
+Proyecto Railway `latimbaqro.org`, sin ambiente de producción. Cada ambiente
+está conectado directo a una rama de GitHub (auto-deploy nativo de Railway,
+sin tokens ni GitHub Actions):
 
-- Proyecto Railway: `latimbaqro.org`, ambiente `development`.
-- **Auto-deploy**: cada push a `main` dispara el workflow
-  `.github/workflows/railway-deploy.yml` (GitHub Actions), que ejecuta
-  `railway up` con el secreto `RAILWAY_TOKEN` (token de proyecto de
-  Railway).
+| Ambiente | Rama | URL | Contenido |
+| -------- | ---- | --- | --------- |
+| `dev` | `dev` | https://latimbaqroorg-dev.up.railway.app | Wireframe + prototipo en `/prototype/` |
+| `dev-wireframe` | `dev-wireframe` | https://latimbaqroorg-dev-wireframe.up.railway.app | Wireframe original (historial previo de `main`) |
+
+`main` está vacía a propósito.
+
 - Repo público: https://github.com/riosisraelg/latimba
 - El `Dockerfile` es mínimo: `nginx:alpine` sirviendo la landing en el
   puerto 80, sin build step.
-- Deploy manual: `railway up` (el repo local está enlazado al proyecto y
-  ambiente) o desde la pestaña *Actions* de GitHub.
+- Deploy manual: `railway up --project <id> --environment <dev|dev-wireframe>`.
 - Local, para validar el Dockerfile: `docker build -t latimba . && docker run -p 8080:80 latimba`
