@@ -258,14 +258,48 @@ Sitio estático (nginx en Railway) ──fetch /api/agenda───────�
 
 ---
 
-## 7. Costos estimados (verificar antes de decidir)
+## 7. Costos estimados (2 dic 2026)
 
-| Concepto | Estimado | Fuente |
-| -------- | -------- | ------ |
-| WhatsApp Cloud API | Mensajes de servicio (respuestas dentro de la ventana de 24 h que abre la admin al escribir) — reportes de oct 2026 dicen que hay **1,000 gratis/mes por número** y después se cobran; antes eran gratis ilimitados. La admin siempre inicia, así que no hacen falta plantillas | [Meta pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), [eesel](https://www.eesel.ai/blog/whatsapp-business-api-pricing) |
-| LLM | Haiku 4.5: ~$1 / $5 por millón de tokens (in/out). Haiku 5.5 reportado aún más barato. Unos cientos de mensajes al mes ≈ centavos de dólar | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
-| MongoDB Atlas | Free: 512 MB, 100 ops/s, 500 conexiones; clusters inactivos pueden ser terminados | [Límites free tier](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/) |
-| Railway | Plan Hobby (~US$5/mes de uso incluido) ya en uso | [Railway pricing](https://railway.com/pricing) |
+**Total: ~US$9–18 al mes (≈ $170–330 MXN)**, casi todo fijo (Railway + número
+de WhatsApp). Con Claude Haiku 5.5: **~US$9–14 al mes**. No incluye tiempo de
+desarrollo.
+
+Supuestos de uso: ~30 cambios al mes (uno al día); cada cambio ≈ 3 mensajes
+del bot (resumen → confirmación → "listo") y ≈ 3 llamadas a la IA de ~6k tokens
+de entrada y ~1k de salida. Tipo de cambio supuesto: ~18.5 MXN/USD.
+
+| Pieza | Costo mensual | Detalle |
+| ----- | ------------- | ------- |
+| WhatsApp Cloud API | **$0** | Las respuestas del bot dentro de las 24 h que abre la admin al escribir son mensajes de **servicio**: 1,000 gratis al mes por número (se usarían ~90). Después: **$0.1565 MXN** c/u (tarifa México, vigente desde 1 oct 2026) |
+| Avisos que inicia el bot (opcional) | ~$1–2 MXN | Fuera de la ventana de 24 h deben ser plantilla *utility*: $0.1565 MXN c/u |
+| IA — Claude Haiku 5.5 | ~US$0.10 | $0.10 / $0.50 por millón de tokens (entrada / salida, prompts < 100k) |
+| IA — Claude Sonnet 5.5 (alternativa) | ~US$2 | $2 / $10 por millón; subir solo si Haiku interpreta mal los mensajes |
+| IA — Claude Opus 5.5 (alternativa) | ~US$4 | $4 / $20 por millón |
+| Railway (Hobby) | **US$5 fijo** | Incluye US$5 de consumo. El sitio estático usa ~37 MB de RAM (medido); con la API del bot sigue por debajo de US$5 |
+| MongoDB Atlas | $0 | Plan gratis: 512 MB, 100 ops/s, 500 conexiones |
+| Número dedicado (SIM) | ~US$3–8 | Estimación. La Cloud API no puede usar el WhatsApp personal de la admin |
+| Dominio `latimbaqro.org` | ~US$1 | ~US$10–15 al año (estimación) |
+
+Con 120 cambios al mes (escenario alto) la IA sube a ~US$0.40 (Haiku),
+~US$8 (Sonnet) o ~US$16 (Opus); WhatsApp sigue en $0 (~360 mensajes < 1,000).
+
+Decisiones y requisitos:
+
+- **No usar el "Meta Business Agent"** (la IA de Meta): cobra US$2 por millón de
+  tokens, ≈ 4–5 centavos de dólar por mensaje y sin mensajes gratis. Con Claude
+  propio los mensajes son de *servicio* y entran en los 1,000 gratis.
+- **Método de pago en Meta Billing Hub obligatorio**, aunque el gasto sea $0:
+  sin él, Meta deja de entregar mensajes de servicio al pasar los 1,000 gratis.
+- Meta solo cambia precios el 1 de enero, abril, julio u octubre, con aviso
+  previo; revisar la tarifa de México en cada cambio.
+- Sin verificar: tipo de cambio, precios unitarios de RAM/CPU de Railway (no
+  cambian el total mientras el consumo quede en los US$5 incluidos), SIM y dominio.
+
+Fuentes: tarifas de Meta en MXN (hojas oficiales "Cost per message in MXN…
+effective October 1, 2026" y "…volume tiers"), [Meta pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing),
+[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing),
+[Límites MongoDB Atlas free](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/),
+[Railway: planes](https://docs.railway.com/pricing/plans).
 
 ---
 
